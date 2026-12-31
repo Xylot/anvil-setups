@@ -1,0 +1,256 @@
+{
+  "Format": "Anvil.Community",
+  "Version": 1,
+  "Setups": [
+    {
+      "Title": "Center stage",
+      "Author": "Anvil",
+      "Description": "Keep the main client centered between two full-height alts on an ultrawide display.",
+      "Setup": {
+        "Format": "Anvil.Setup",
+        "Version": 1,
+        "Capacity": 3,
+        "Layout": "Columns",
+        "Split": 42,
+        "Gap": 6,
+        "Launch": {
+          "Main": 100,
+          "Alt": 75
+        },
+        "Pattern": {
+          "width": 3200,
+          "height": 1400,
+          "slots": [
+            { "X": 806, "Y": 0, "Width": 1588, "Height": 1400 },
+            { "X": 0, "Y": 0, "Width": 800, "Height": 1400 },
+            { "X": 2400, "Y": 0, "Width": 800, "Height": 1400 }
+          ],
+          "fallback": "Columns"
+        },
+        "Vertical": false,
+        "AutoHide": true,
+        "Border": true
+      }
+    },
+    {
+      "Title": "Portrait split",
+      "Author": "Anvil",
+      "Description": "Give the upper client more room on a portrait display and keep a second client below it.",
+      "Setup": {
+        "Format": "Anvil.Setup",
+        "Version": 1,
+        "Capacity": 2,
+        "Layout": "Rows",
+        "Split": 42,
+        "Gap": 6,
+        "Launch": {
+          "Main": 100,
+          "Alt": 85
+        },
+        "Pattern": {
+          "width": 1080,
+          "height": 1920,
+          "slots": [
+            { "X": 0, "Y": 0, "Width": 1080, "Height": 1134 },
+            { "X": 0, "Y": 1140, "Width": 1080, "Height": 780 }
+          ],
+          "fallback": "Rows"
+        },
+        "Vertical": true,
+        "AutoHide": true,
+        "Border": true
+      }
+    },
+    {
+      "Title": "Skilling shelf",
+      "Author": "Anvil",
+      "Description": "Keep one wide client above three equally sized alts. Works best on a wide display.",
+      "Setup": {
+        "Format": "Anvil.Setup",
+        "Version": 1,
+        "Capacity": 4,
+        "Layout": "Grid",
+        "Split": 42,
+        "Gap": 6,
+        "Launch": {
+          "Main": 100,
+          "Alt": 75
+        },
+        "Pattern": {
+          "width": 2460,
+          "height": 1440,
+          "slots": [
+            { "X": 0, "Y": 0, "Width": 2460, "Height": 880 },
+            { "X": 0, "Y": 886, "Width": 816, "Height": 554 },
+            { "X": 822, "Y": 886, "Width": 816, "Height": 554 },
+            { "X": 1644, "Y": 886, "Width": 816, "Height": 554 }
+          ],
+          "fallback": "Grid"
+        },
+        "Vertical": false,
+        "AutoHide": true,
+        "Border": true
+      }
+    },
+    {
+      "Title": "Twin leads",
+      "Author": "Anvil",
+      "Description": "Two large clients share the upper row, with two shorter ones below for occasional checks.",
+      "Setup": {
+        "Format": "Anvil.Setup",
+        "Version": 1,
+        "Capacity": 4,
+        "Layout": "Grid",
+        "Split": 42,
+        "Gap": 6,
+        "Launch": {
+          "Main": 100,
+          "Alt": 80
+        },
+        "Pattern": {
+          "width": 1920,
+          "height": 1200,
+          "slots": [
+            { "X": 0, "Y": 0, "Width": 957, "Height": 680 },
+            { "X": 963, "Y": 0, "Width": 957, "Height": 680 },
+            { "X": 0, "Y": 686, "Width": 957, "Height": 514 },
+            { "X": 963, "Y": 686, "Width": 957, "Height": 514 }
+          ],
+          "fallback": "Grid"
+        },
+        "Vertical": false,
+        "AutoHide": true,
+        "Border": true
+      }
+    },
+    {
+      "Title": "Four corners",
+      "Author": "Anvil",
+      "Description": "Put the main client in the middle with a stacked pair on either side for quick swaps.",
+      "Setup": {
+        "Format": "Anvil.Setup",
+        "Version": 1,
+        "Capacity": 5,
+        "Layout": "MainLeft",
+        "Split": 42,
+        "Gap": 6,
+        "Launch": {
+          "Main": 100,
+          "Alt": 75
+        },
+        "Pattern": {
+          "width": 3440,
+          "height": 1400,
+          "slots": [
+            { "X": 866, "Y": 0, "Width": 1708, "Height": 1400 },
+            { "X": 0, "Y": 0, "Width": 860, "Height": 697 },
+            { "X": 0, "Y": 703, "Width": 860, "Height": 697 },
+            { "X": 2580, "Y": 0, "Width": 860, "Height": 697 },
+            { "X": 2580, "Y": 703, "Width": 860, "Height": 697 }
+          ],
+          "fallback": "MainLeft"
+        },
+        "Vertical": false,
+        "AutoHide": true,
+        "Border": true
+      }
+    },
+    {
+      "Title": "Tall trio",
+      "Author": "Anvil",
+      "Description": "Stack three equal clients on a vertical monitor with a small gap between them.",
+      "Setup": {
+        "Format": "Anvil.Setup",
+        "Version": 1,
+        "Capacity": 3,
+        "Layout": "Rows",
+        "Split": 42,
+        "Gap": 6,
+        "Launch": {
+          "Main": 85,
+          "Alt": null
+        },
+        "Pattern": {
+          "width": 1080,
+          "height": 1920,
+          "slots": [
+            { "X": 0, "Y": 0, "Width": 1080, "Height": 636 },
+            { "X": 0, "Y": 642, "Width": 1080, "Height": 636 },
+            { "X": 0, "Y": 1284, "Width": 1080, "Height": 636 }
+          ],
+          "fallback": "Rows"
+        },
+        "Vertical": true,
+        "AutoHide": true,
+        "Border": true
+      }
+    },
+    {
+      "Title": "Two teams",
+      "Author": "Anvil",
+      "Description": "Give each row a wider lead slot and two smaller slots for side-by-side tasks.",
+      "Setup": {
+        "Format": "Anvil.Setup",
+        "Version": 1,
+        "Capacity": 6,
+        "Layout": "Grid",
+        "Split": 42,
+        "Gap": 6,
+        "Launch": {
+          "Main": 90,
+          "Alt": 75
+        },
+        "Pattern": {
+          "width": 2880,
+          "height": 1440,
+          "slots": [
+            { "X": 0, "Y": 0, "Width": 1188, "Height": 717 },
+            { "X": 1194, "Y": 0, "Width": 840, "Height": 717 },
+            { "X": 2040, "Y": 0, "Width": 840, "Height": 717 },
+            { "X": 0, "Y": 723, "Width": 1188, "Height": 717 },
+            { "X": 1194, "Y": 723, "Width": 840, "Height": 717 },
+            { "X": 2040, "Y": 723, "Width": 840, "Height": 717 }
+          ],
+          "fallback": "Grid"
+        },
+        "Vertical": false,
+        "AutoHide": true,
+        "Border": true
+      }
+    },
+    {
+      "Title": "Seven on deck",
+      "Author": "Anvil",
+      "Description": "Three wide slots above four compact slots, designed for a large landscape monitor.",
+      "Setup": {
+        "Format": "Anvil.Setup",
+        "Version": 1,
+        "Capacity": 7,
+        "Layout": "Grid",
+        "Split": 42,
+        "Gap": 6,
+        "Launch": {
+          "Main": 85,
+          "Alt": 65
+        },
+        "Pattern": {
+          "width": 3360,
+          "height": 1440,
+          "slots": [
+            { "X": 0, "Y": 0, "Width": 1116, "Height": 790 },
+            { "X": 1122, "Y": 0, "Width": 1116, "Height": 790 },
+            { "X": 2244, "Y": 0, "Width": 1116, "Height": 790 },
+            { "X": 0, "Y": 796, "Width": 835, "Height": 644 },
+            { "X": 841, "Y": 796, "Width": 836, "Height": 644 },
+            { "X": 1683, "Y": 796, "Width": 836, "Height": 644 },
+            { "X": 2525, "Y": 796, "Width": 835, "Height": 644 }
+          ],
+          "fallback": "Grid"
+        },
+        "Vertical": false,
+        "AutoHide": true,
+        "Border": true
+      }
+    }
+  ]
+}
