@@ -2,6 +2,12 @@
 
 This public catalog holds reusable RuneLite window arrangements for Anvil. The initial eight layouts are examples from Anvil. Community contributions are welcome.
 
+## Browse on the web
+
+[Open the setup gallery](https://xylot.github.io/anvil-setups/). Filter by screen shape or slot count, then select a layout to see its launch scales and Play mode preferences. **Copy link** shares a preview of that setup.
+
+Choose **Download** to get one JSON file. In Anvil, choose **Setups → Import setup**, open the file and choose **Save copy**. You can rename the setup and change the options before saving.
+
 ## Browse in Anvil
 
 Open **Setups → Community**, search by title or author, or filter by slot count. Select a layout to preview it on your display. Choose **Download**, review the options and choose **Save copy**. The copy is yours to edit under **My setups**.
