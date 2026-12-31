@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11151e">
+  <meta name="description" content="Browse RuneLite window layouts, compare launch scales and download community setups for Anvil.">
+  <title>Community setups · Anvil</title>
+  <link rel="icon" href="./anvil.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./library.css">
+  <script src="./library.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8m-4-3v3"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4v15q6 0 10 2 4-2 10-2V4c-4 0-7 0-10 2v15"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m10 14 4-4m-6 1-3 3a4 4 0 0 0 5 6l4-4m2-3 3-3a4 4 0 0 0-5-6l-4 4"/></symbol>
+  </svg>
+
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="./"><img src="./anvil.svg" alt="" width="34" height="34">Anvil</a>
+      <button id="help"><svg aria-hidden="true"><use href="#book"/></svg>Import guide</button>
+      <a class="submit" href="https://github.com/Xylot/anvil-setups#submit-a-setup">Submit<span>&nbsp;a setup</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
+    <div class="banner">
+      <div class="wrap">
+        <h1>Community setups</h1>
+        <p>Find a RuneLite window layout for your screen.<br> Each setup includes launch and Play mode preferences.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="tools" role="search" aria-label="Find a setup">
+      <label class="search">
+        <svg aria-hidden="true"><use href="#search"/></svg>
+        <input type="search" id="query" aria-label="Search setups or authors" placeholder="Search setups or authors" maxlength="120" autocomplete="off">
+      </label>
+      <div class="slots" role="group" aria-label="Filter by number of slots">
+        <span>Slots</span>
+        <div id="counts"><button aria-pressed="true" value="0">All</button></div>
+      </div>
+      <label class="display">
+        <svg aria-hidden="true"><use href="#monitor"/></svg>
+        <select id="display" aria-label="Filter by display shape">
+          <option value="">All displays</option>
+          <option>Landscape</option>
+          <option>Portrait</option>
+          <option>Ultrawide</option>
+        </select>
+        <svg aria-hidden="true"><use href="#down"/></svg>
+      </label>
+    </div>
+    <div class="summary">
+      <p id="total" role="status">Loading setups…</p>
+      <button id="reset" hidden>Clear filters</button>
+      <div class="legend"><span>Main</span><span>Alt</span></div>
+    </div>
+    <p id="missing" role="alert" hidden>This setup is no longer available. Browse the current collection below.</p>
+    <noscript>Enable JavaScript to preview setups or open Setups → Community in Anvil.</noscript>
+    <div id="grid"></div>
+    <section id="empty" hidden>
+      <h2>No matching setups</h2>
+      <p>Try another name, slot count or display shape.</p>
+      <button class="primary" id="reset-all">Show all setups</button>
+    </section>
+    <section id="error" hidden>
+      <h2>Couldn’t load the catalog</h2>
+      <p>Check your connection or open Setups → Community in Anvil for the offline collection.</p>
+      <button class="primary" id="retry">Try again</button>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Anvil community setups</span>
+    <a href="https://github.com/Xylot/anvil-setups">View on GitHub<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+
+  <template id="card">
+    <article>
+      <div class="board">
+        <span class="slot-count"></span>
+        <svg class="expand" aria-hidden="true"><use href="#expand"/></svg>
+      </div>
+      <div class="body">
+        <h2><button class="title" aria-haspopup="dialog"></button></h2>
+        <p class="author"></p>
+        <p class="description"></p>
+        <div class="actions">
+          <span class="scale"></span>
+          <button class="primary save"><svg aria-hidden="true"><use href="#download"/></svg>Download</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <dialog id="details" aria-labelledby="name">
+    <form method="dialog"><button class="close" aria-label="Close preview"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+    <div class="board"></div>
+    <div class="body">
+      <h2 id="name"></h2>
+      <p class="author"></p>
+      <p class="description"></p>
+      <dl>
+        <dt>Layout</dt><dd id="layout"></dd>
+        <dt>Quick launch</dt><dd class="scale"></dd>
+        <dt>Play mode</dt><dd id="play"></dd>
+      </dl>
+      <div class="actions">
+        <button id="copy"><svg aria-hidden="true"><use href="#link"/></svg><span aria-live="polite">Copy link</span></button>
+        <button class="primary save"><svg aria-hidden="true"><use href="#download"/></svg>Download setup</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="guide" aria-labelledby="import-title">
+    <form method="dialog"><button class="close" aria-label="Close import guide"><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+    <h2 id="import-title">Import a setup</h2>
+    <ol>
+      <li>Choose <strong>Download</strong> to save one setup as a JSON file.</li>
+      <li>In Anvil, open <strong>Setups → Import setup</strong> and select the file.</li>
+      <li>Review the layout, name and preferences, then choose <strong>Save copy</strong>.</li>
+      <li>In <strong>My setups</strong>, choose <strong>Use setup</strong>. Select <strong>Apply layout</strong> when you’re ready to move your windows.</li>
+    </ol>
+    <p>You can also browse this catalog in <strong>Setups → Community</strong> inside Anvil.</p>
+  </dialog>
+</body>
+</html>
