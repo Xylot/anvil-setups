@@ -1,0 +1,22 @@
+# Anvil community setups
+
+This public catalog holds reusable RuneLite window arrangements for Anvil. The initial eight layouts are examples from Anvil. Community contributions are welcome.
+
+## Browse in Anvil
+
+Open **Setups → Community**, search by title or author, or filter by slot count. Select a layout to preview it on your display. Choose **Download**, review the options and choose **Save copy**. The copy is yours to edit under **My setups**.
+
+Anvil reads the catalog and its layouts in one request. It can also show a starter collection offline. A refresh never replaces your saved copies.
+
+## Submit a setup
+
+1. Arrange the windows in Anvil. Choose **Setups → Save current**, then select the entry under **My setups** and choose **Export**. Use a setup export, which ends in `.json`.
+2. Review the file before sharing. It should have format `Anvil.Setup` and version `1`. Keep account names, private notes, display identifiers, installation paths and credentials out of public submissions. Never upload your Anvil settings, RuneLite settings or workspace exports.
+3. Edit [catalog.json](https://github.com/Xylot/anvil-setups/blob/main/catalog.json) in a fork. Add one object to the `Setups` array. Use a unique `Title` of up to 40 characters, a public `Author` alias of up to 32 characters and a one-line `Description` of up to 140 characters. Put the entire exported JSON object inside `Setup`. Use plain text and follow the existing entries.
+4. Open a pull request. Describe the display shape, number of clients and launch scales you tested. Include only the proposed catalog change.
+
+## Review
+
+Maintainers check the JSON, layout bounds, slot count, launch scales, privacy and description before merging. Keep each setup within seven slots and the full catalog within 256 entries and 1 MiB. Test the setup on a second display size and with fewer clients when possible. Merged changes become available through **Refresh** after GitHub updates its cache.
+
+To request a correction or removal, open an issue with the setup title and the change requested. Keep personal information out of issues.
