@@ -88,6 +88,7 @@ select { appearance: none; padding: 0 39px 0 42px; height: 100%; border-radius: 
 option { background: var(--surface); }
 .slots { gap: 14px; }
 #counts { display: flex; padding: 4px; gap: 2px; }
+#counts select { appearance: auto; width: 100%; padding-inline: 10px; color: var(--gold); }
 #counts button { width: 35px; color: #c0cce0; }
 #counts button:first-child { width: 46px; }
 #counts button:hover, .search:hover, .display:hover { background: var(--surface); }

@@ -9,6 +9,17 @@ const display = $("#display");
 let catalog = [];
 let slots = 0;
 
+function gridColumns(width, height, n) {
+  const ideal = Math.sqrt(n * width / (1.5 * height));
+  const score = c => Math.min(width / (1.5 * c), height / Math.ceil(n / c));
+  let best = 1;
+  for (let c = 2; c <= n; c++) {
+    const delta = score(c) - score(best);
+    if (delta > 0 || (delta === 0 && Math.abs(c - ideal) <= Math.abs(best - ideal))) best = c;
+  }
+  return best;
+}
+
 function shape(setup) {
   const pattern = setup.Pattern;
   if (!pattern) return "Adaptive";
@@ -34,12 +45,14 @@ function adaptive(setup) {
     const main = width * setup.Split / 100;
     const left = setup.Layout === "MainLeft";
     rows(left ? 0 : width - main, main, 1, 1);
-    const bands = Math.floor(n / 2);
+    const bands = Math.min(Math.floor(n / 2), Math.max(3, gridColumns(width - main, height, n - 1)));
     const w = (width - main) / bands;
-    for (let i = 0; i < bands; i++) rows((left ? main : 0) + w * i, w, Math.min(n - slots.length, 2), 1);
+    for (let i = 0; i < bands; i++) {
+      rows((left ? main : 0) + w * i, w, Math.ceil((n - slots.length) / (bands - i)), 1);
+    }
   } else {
-    const columns = { Rows: 1, Columns: n, Grid: Math.ceil(Math.sqrt(n)) };
-    rows(0, width, n, columns[setup.Layout]);
+    const columns = { Rows: 1, Columns: n, Grid: gridColumns(width, height, n) };
+    rows(0, width, n, n === 1 ? 1 : columns[setup.Layout]);
   }
   return { width, height, slots };
 }
@@ -51,6 +64,12 @@ function svgElement(name, attrs) {
 }
 
 function preview(setup) {
+  // Keep the gallery responsive even for extremely large saved counts.
+  if (setup.Capacity > 256) {
+    const summary = document.createElement("span");
+    summary.textContent = slotText(setup);
+    return summary;
+  }
   const pattern = setup.Pattern || adaptive(setup);
   const scale = Math.min(320 / pattern.width, 144 / pattern.height);
   const svg = svgElement("svg", {
@@ -185,15 +204,33 @@ function render() {
   $("#total").textContent = matches.length + (matches.length === 1 ? " setup" : " setups");
   $("#reset").hidden = !text && !slots && !display.value;
   $("#empty").hidden = !catalog.length || matches.length > 0;
-  for (const button of counts.children) button.setAttribute("aria-pressed", Number(button.value) === slots);
+  for (const button of counts.querySelectorAll("button")) button.setAttribute("aria-pressed", Number(button.value) === slots);
+  const select = counts.querySelector("select");
+  if (select) select.value = String(slots);
 }
 
-for (let i = 1; i <= 7; i++) {
-  const button = document.createElement("button");
-  button.value = i;
-  button.textContent = i;
-  button.setAttribute("aria-label", i + (i === 1 ? " slot" : " slots"));
-  counts.append(button);
+function buildCounts() {
+  const sizes = [...new Set(catalog.map(entry => entry.Setup.Capacity))].sort((a, b) => a - b);
+  if (!sizes.includes(slots)) slots = 0;
+  counts.replaceChildren();
+  const compact = sizes.length > 7 || sizes.at(-1) >= 100;
+  const list = compact ? document.createElement("select") : counts;
+  if (compact) {
+    list.setAttribute("aria-label", "Filter by number of slots");
+    list.onchange = () => {
+      slots = Number(list.value);
+      render();
+    };
+    counts.append(list);
+  }
+  for (const i of [0, ...sizes]) {
+    const item = document.createElement(compact ? "option" : "button");
+    item.value = i;
+    const label = i ? i + (i === 1 ? " slot" : " slots") : "All slots";
+    item.textContent = compact ? label : i || "All";
+    item.setAttribute("aria-label", label);
+    list.append(item);
+  }
 }
 counts.onclick = event => {
   if (event.target.tagName !== "BUTTON") return;
@@ -212,7 +249,7 @@ function validEntry({ Title, Author, Description, Setup: s }) {
   const p = s?.Pattern;
   return [Title, Author, Description].every(value => typeof value === "string" && value.trim()) &&
     s?.Format === "Anvil.Setup" && s.Version === 1 &&
-    Number.isInteger(s.Capacity) && s.Capacity >= 1 && s.Capacity <= 7 &&
+    Number.isInteger(s.Capacity) && s.Capacity >= 1 && s.Capacity <= 0x7fffffff &&
     ["Columns", "Rows", "Grid", "MainLeft", "MainRight"].includes(s.Layout) &&
     Number.isInteger(s.Split) && s.Split >= 20 && s.Split <= 80 &&
     (!p || (Number.isInteger(p.width) && p.width > 0 && Number.isInteger(p.height) && p.height > 0 &&
@@ -233,6 +270,7 @@ async function load() {
       throw new Error("Invalid catalog");
     }
     catalog = data.Setups;
+    buildCounts();
     render();
     openSetup();
   } catch {

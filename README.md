@@ -37,6 +37,6 @@ If your version of Anvil doesn't have **Submit**, you can still contribute an ex
 
 For submissions through GitHub issues, review the proposed JSON and add approved entries to the `Setups` array in `catalog.json`. Close the issue with a link to the change or leave feedback for the author.
 
-Maintainers check the JSON, layout bounds, slot count, launch scales, privacy and description before merging. Keep each setup within seven slots and the full catalog within 256 entries and 1 MiB. Test the setup on a second display size and with fewer clients when possible. Merged changes become available through **Refresh** after GitHub updates its cache.
+Maintainers check the JSON, layout bounds, slot count, launch scales, privacy and description before merging. Use a positive whole number for capacity. For large layouts, mention the recommended screen space in the description. Keep the full catalog within 256 entries and 1 MiB. Test the setup on a second display size and with fewer clients when possible. Merged changes become available through **Refresh** after GitHub updates its cache.
 
 To request a correction or removal, open an issue with the setup title and the change requested. Keep personal information out of issues.
